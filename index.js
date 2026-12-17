@@ -1,16 +1,18 @@
 // ══ Telegram Server Monitor — Liquid Glass Edition ══
 // Setup: 1) bikin bot di @BotFather, ambil token. 2) TG_TOKEN=... TG_OWNER=<chatid> node index.js
-// Perintah: /status /ps /watch /unwatch /disk /exec /ping /help — auto-alert kalau proses mati/hidup lagi
+// Perintah: monitor (/status /ps /watch /disk /exec), downloader (/dl /dlaudio /yt /info), converter (/toaudio /tosticker), tools (/qr /weather /tr /short /calc /time /net /webshot)
 import { Bot } from 'grammy'
 import os from 'os'
 import fs from 'fs'
 import { exec } from 'child_process'
 import { card, glassPanel, chip, esc, OK, ALERT, WATCH, PING } from './ui.js'
+import { registerFeatures } from './features.js'
 
 const TOKEN = process.env.TG_TOKEN
 const OWNER = String(process.env.TG_OWNER || '')
 if (!TOKEN) { console.error('✗ TG_TOKEN belum diset. Bikin bot di @BotFather dulu, lalu: TG_TOKEN=123:abc TG_OWNER=chatid node index.js'); process.exit(1) }
 const bot = new Bot(TOKEN)
+registerFeatures(bot)
 const HTML = { parse_mode: 'HTML' }
 
 const stateFile = process.env.STATE_FILE || './state.json'
@@ -87,15 +89,12 @@ bot.command('exec', async (ctx) => {
 })
 bot.command('ping', async (ctx) => ctx.reply(chip(PING, 'PONG', `▸ latensi <b>${Date.now() - (ctx.message.date * 1000 + 1000)}ms</b>\n▸ host <code>${esc(os.hostname())}</code>`), HTML))
 bot.command('help', (ctx) => ctx.reply(card('TELEGRAM MONITOR', [
-  '▸ /status — RAM · CPU · disk · uptime',
-  '▸ /ps — proses teratas + watchlist',
-  '▸ /watch <proses> — pantau, auto-alert',
-  '▸ /unwatch <proses> — berhenti pantau',
-  '▸ /disk — detail semua disk',
-  '▸ /exec <cmd> — jalankan command (owner)',
-  '▸ /ping — cek latensi',
-  '▸ /help — menu ini',
-], { expandable: false, footer: 'v1.1.0 · liquid glass' }), { parse_mode: 'HTML', ...kb([['/status', '/ps'], ['/help', '/ping']]) }))
+  '▸ monitor: /status /ps /watch /disk /exec /ping',
+  '▸ downloader: /dl /dlaudio /yt /info',
+  '▸ converter: /toaudio /tosticker (reply media)',
+  '▸ tools: /qr /webshot /weather /tr /short /calc /time /net',
+  '▸ /features — daftar lengkap + contoh',
+], { footer: 'v1.2.0 · liquid glass' }), { parse_mode: 'HTML', ...kb([['/status', '/features'], ['/help', '/ping']]) }))
 
 // welcome saat /start
 bot.command('start', (ctx) => ctx.reply(card('GLASS MONITOR', [
@@ -104,4 +103,4 @@ bot.command('start', (ctx) => ctx.reply(card('GLASS MONITOR', [
 ], { footer: 'dicek otomatis tiap 30 detik' }), HTML))
 
 bot.start()
-console.log('✓ Telegram monitor jalan (liquid glass edition)')
+console.log('✓ Telegram monitor jalan (liquid glass edition, v1.2.0)')
