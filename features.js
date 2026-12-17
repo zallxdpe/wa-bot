@@ -20,6 +20,31 @@ const getRepliedFile = async (ctx) => {
   return { buf: Buffer.from(await res.arrayBuffer()), kind: msg.video || msg.animation || msg.video_note ? 'video' : 'audio', name: file.file_path.split('/').pop() }
 }
 
+// menu lengkap semua fitur, per kategori (dipakai /start, /menu, /features)
+export const menuCard = (title = 'SEMUA FITUR') => card(title, [
+  '<b>◈ DOWNLOADER</b> <i>(butuh yt-dlp)</i>',
+  '▸ <code>/dl</code> url — unduh video (YT/TikTok/IG/FB/Twitter/dll)',
+  '▸ <code>/dlaudio</code> url — unduh jadi MP3',
+  '▸ <code>/yt</code> query — cari YouTube',
+  '▸ <code>/info</code> url — metadata tanpa unduh',
+  '',
+  '<b>◈ CONVERTER</b> <i>(reply media di chat ini)</i>',
+  '▸ <code>/toaudio</code> — video/voice → MP3',
+  '▸ <code>/tosticker</code> — foto → sticker .webp',
+  '',
+  '<b>◈ TOOLS</b>',
+  '▸ <code>/qr</code> teks · <code>/webshot</code> url · <code>/weather</code> kota',
+  '▸ <code>/tr</code> lang teks · <code>/short</code> url · <code>/calc</code> expr',
+  '▸ <code>/time</code> tz · <code>/net</code> — IP + speed test',
+  '',
+  '<b>◈ MONITOR</b>',
+  '▸ <code>/status</code> — RAM · CPU · disk · uptime',
+  '▸ <code>/ps</code> — proses teratas + watchlist',
+  '▸ <code>/watch</code> proses — pantau, auto-alert mati/hidup',
+  '▸ <code>/unwatch</code> proses · <code>/disk</code> · <code>/ping</code>',
+  '▸ <code>/exec</code> cmd — jalankan command (owner)',
+], { expandable: true, footer: 'v1 · liquid glass' })
+
 export const registerFeatures = (bot) => {
   const HTML = { parse_mode: 'HTML' }
   const ownerOnly = (ctx) => process.env.TG_OWNER && String(ctx.chat.id) === process.env.TG_OWNER
@@ -171,11 +196,7 @@ export const registerFeatures = (bot) => {
     ctx.reply(card('JARINGAN', [`▸ public IP: <code>${esc(ip)}</code>`, `▸ unduh test: <b>${speed}</b>`], {}), HTML)
   })
 
-  bot.command('features', (ctx) => ctx.reply(card('SEMUA FITUR', [
-    '▸ downloader: <code>/dl</code> <code>/dlaudio</code> <code>/yt</code> <code>/info</code>',
-    '▸ converter: <code>/toaudio</code> <code>/tosticker</code> (reply media)',
-    '▸ tools: <code>/qr</code> <code>/webshot</code> <code>/weather</code> <code>/tr</code> <code>/short</code> <code>/calc</code> <code>/time</code> <code>/net</code>',
-    '▸ monitor: <code>/status</code> <code>/ps</code> <code>/watch</code> <code>/unwatch</code> <code>/disk</code> <code>/exec</code> <code>/ping</code>',
-  ], { expandable: true, footer: 'v1.2.0 · liquid glass' }), HTML))
+  bot.command('features', (ctx) => ctx.reply(menuCard(), HTML))
+  bot.command('menu', (ctx) => ctx.reply(menuCard('MENU'), HTML))
 }
 const humanSize = (b) => b ? (b / 1e6).toFixed(1) + ' MB' : '?'
