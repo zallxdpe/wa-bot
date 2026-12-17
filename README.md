@@ -1,6 +1,6 @@
-# Glass Monitor — Telegram Server Monitor
+# Glass Monitor — Telegram Server Monitor + Downloader
 
-Bot Telegram ringan (grammy, 1 file) buat pantau VPS/server dari HP: RAM, CPU, disk, uptime, dan auto-alert kalau proses yang dipantau mati. Tampilan pesan pakai tema **liquid glass** — header ◈, garis frosted, konten di bubble glass (blockquote), panel kaca untuk output monospace, emoji minim warna dingin.
+Bot Telegram all-in-one (grammy): pantau VPS dari HP (RAM/CPU/disk/watchlist), downloader video/audio multi-platform, konverter media, dan tools harian. Semua pesan pakai tema **liquid glass** — header ◈, garis frosted, konten di bubble glass (blockquote), panel kaca untuk output monospace, emoji minim warna dingin.
 
 > Setelah v1.1.0 repo ini fokus ke bot Telegram saja — bot WhatsApp (Baileys) sudah dihapus dari repo (masih bisa dilihat di release [v1.0.0](https://github.com/zallxdpe/wa-bot/releases/tag/v1.0.0)).
 
@@ -17,7 +17,36 @@ Bot Telegram ringan (grammy, 1 file) buat pantau VPS/server dari HP: RAM, CPU, d
 | `/ping` | Latensi & hostname |
 | `/start` · `/help` | Menu bergaya glass card |
 
-Watchlist tersimpan di `state.json` (lokal, otomatis).
+### Downloader (butuh yt-dlp: `pip install yt-dlp`)
+
+| Perintah | Fungsi |
+|---|---|
+| `/dl <url>` | Unduh video dari YouTube · TikTok · Instagram · Facebook · Twitter · dst (yt-dlp pilih format terbaik ≤ batas), kirim langsung ke chat |
+| `/dlaudio <url>` | Unduh → convert ke MP3 langsung |
+| `/yt <query>` | Cari YouTube (Innertube) → hasil + siap `/dl <url>` |
+| `/info <url>` | Probe metadata tanpa unduh |
+
+### Converter (reply media di chat ini)
+
+| Perintah | Fungsi |
+|---|---|
+| `/toaudio` | Reply video/voice → kirim MP3 |
+| `/tosticker` | Reply foto → sticker .webp |
+
+### Tools
+
+| Perintah | Fungsi |
+|---|---|
+| `/qr <text>` | Generator QR code |
+| `/webshot <url>` | Screenshot halaman web |
+| `/weather <kota>` | Cuaca (wttr.in) |
+| `/tr <lang> <teks>` | Terjemahan (Google Translate) |
+| `/short <url>` | Shortlink (tinyurl) |
+| `/calc <expr>` | Kalkulator |
+| `/time <tz>` | Jam per timezone |
+| `/net` | Public IP + tes kecepatan unduh |
+
+Watchlist & state tersimpan di `state.json` (lokal, otomatis). Batas upload Bot API: **50 MB** (`/dl`), ambil file user maks **20 MB** (converter) — diatur via `MAX_DL_MB`.
 
 ## Cara install (VPS Ubuntu/Debian, Node 20+)
 
@@ -54,9 +83,16 @@ Semua komponen ada di `ui.js` — mau ganti gaya, cukup edit satu file.
 
 ## Status pengujian (jujur)
 
-- ✅ Sintaks + render semua komponen UI (card/glassPanel/chip) dites
-- ✅ Logika watchlist, polling 30 detik, alert — ada di kode, terverifikasi sintaks & alur
-- ⚠️ End-to-end (token @BotFather + chat id asli) belum dites karena token belum ada — setup 2 menit, instruksi di atas
+**Terverifikasi jalan (dites live):**
+- ✅ Pipeline yt-dlp end-to-end (probe metadata → pilih format → unduh → convert audio): dites penuh, OK
+- ✅ YouTube search `/yt` via Innertube (live, 5 hasil)
+- ✅ Tools: `/weather` `/tr` `/short` `/qr` `/webshot` `/net` (semua endpoint hidup)
+- ✅ Konverter ffmpeg (video→mp3, gambar→webp): pipeline dites, OK
+- ✅ Render semua komponen liquid glass + escaping HTML
+
+**Belum terverifikasi live:**
+- ⚠️ `/dl` ke platform asli (YouTube/TikTok/IG/FB): kodenya jalan, tapi IP datacenter build env kena bot-check YouTube/TikTok/IG — di VPS residensial umumnya jalan. Kalau kena bot-check coba `yt-dlp --cookies-from-browser ...` atau cookies.txt di server.
+- ⚠️ Pengiriman file Telegram (sendVideo/sendAudio/sendSticker) & polling alert end-to-end: butuh token @BotFather — setup 2 menit, instruksi di atas
 
 ## Disclaimer
 
@@ -65,5 +101,6 @@ Semua komponen ada di `ui.js` — mau ganti gaya, cukup edit satu file.
 ## Atribusi & License
 
 - [grammy](https://grammy.dev) (MIT)
-- Struktur & tema pesan: orisinal
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) — engine downloader
+- Struktur, tema liquid glass, dan seluruh kode: orisinal
 - MIT — lihat [LICENSE](LICENSE)
