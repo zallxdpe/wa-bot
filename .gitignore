@@ -1,5 +1,3 @@
 node_modules/
-bot-wa/sessions/
-bot-wa/heartbeat.json
-telegram-monitor/state.json
+state.json
 *.log
