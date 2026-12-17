@@ -6,7 +6,7 @@ import os from 'os'
 import fs from 'fs'
 import { exec } from 'child_process'
 import { card, glassPanel, chip, esc, OK, ALERT, WATCH, PING } from './ui.js'
-import { registerFeatures } from './features.js'
+import { registerFeatures, menuCard } from './features.js'
 
 const TOKEN = process.env.TG_TOKEN
 const OWNER = String(process.env.TG_OWNER || '')
@@ -94,13 +94,11 @@ bot.command('help', (ctx) => ctx.reply(card('TELEGRAM MONITOR', [
   '▸ converter: /toaudio /tosticker (reply media)',
   '▸ tools: /qr /webshot /weather /tr /short /calc /time /net',
   '▸ /features — daftar lengkap + contoh',
-], { footer: 'v1.2.0 · liquid glass' }), { parse_mode: 'HTML', ...kb([['/status', '/features'], ['/help', '/ping']]) }))
+], { footer: 'v1 · liquid glass' }), { parse_mode: 'HTML', ...kb([['/status', '/features'], ['/help', '/ping']]) }))
 
 // welcome saat /start
-bot.command('start', (ctx) => ctx.reply(card('GLASS MONITOR', [
-  '▸ aku pantau server kamu dari sini',
-  '▸ ketik /help buat daftar perintah',
-], { footer: 'dicek otomatis tiap 30 detik' }), HTML))
+bot.command('start', (ctx) => ctx.reply(menuCard('GLASS MONITOR · WELCOME'), { parse_mode: 'HTML', ...kb([['/status', '/features'], ['/help', '/ping']]) }))
+bot.command('menu', (ctx) => ctx.reply(menuCard('MENU'), HTML))
 
 bot.start()
-console.log('✓ Telegram monitor jalan (liquid glass edition, v1.2.0)')
+console.log('✓ Telegram monitor jalan (liquid glass edition, v1)')
