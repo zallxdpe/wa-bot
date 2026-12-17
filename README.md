@@ -2,7 +2,7 @@
 
 Bot Telegram all-in-one (grammy): pantau VPS dari HP (RAM/CPU/disk/watchlist), downloader video/audio multi-platform, konverter media, dan tools harian. Semua pesan pakai tema **liquid glass** — header ◈, garis frosted, konten di bubble glass (blockquote), panel kaca untuk output monospace, emoji minim warna dingin.
 
-> Setelah v1.1.0 repo ini fokus ke bot Telegram saja — bot WhatsApp (Baileys) sudah dihapus dari repo (masih bisa dilihat di release [v1.0.0](https://github.com/zallxdpe/wa-bot/releases/tag/v1.0.0)).
+> Repo ini fokus ke bot Telegram saja — bot WhatsApp (Baileys) sudah dihapus dari repo (masih bisa dilihat di release arsip [v1.0.0](https://github.com/zallxdpe/wa-bot/releases/tag/v1.0.0)). Versi terkini: **v1**.
 
 ## Fitur
 
